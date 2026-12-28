@@ -1,0 +1,3304 @@
+/*
+ * DemoPay Branch Portal styles.
+ * Sections follow the UI flow: shared foundation, window chrome, dashboard,
+ * authentication, remittance, receipts, E-Wallet, and responsive refinements.
+ */
+
+/* Shared document defaults, brand variables, and full-window layout. */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #2f2f2f;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  --brand-green: #39ad52;
+  --brand-green-dark: #1b8d3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Full-window page shells and their fixed visual design canvas. */
+.login-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-width: 800px;
+  min-height: 450px;
+  overflow: hidden;
+  background: #ffffff;
+  isolation: isolate;
+}
+
+.dashboard-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-width: 800px;
+  min-height: 450px;
+  overflow: hidden;
+  background: #ffffff;
+  isolation: isolate;
+}
+
+.portal-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-width: 800px;
+  min-height: 450px;
+  overflow: hidden;
+  background: #ffffff;
+  isolation: isolate;
+}
+
+.portal-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+
+.portal-reference-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portal-sidebar-cover {
+  position: absolute;
+  z-index: 1;
+  left: 2.5%;
+  top: 14.45%;
+  width: 19.55%;
+  height: 72.2%;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+/* Dashboard reference artwork, regional covers, and viewport scaling. */
+.dashboard-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+
+.dashboard-reference-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/assets/dashboard.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dashboard-component-cover,
+.dashboard-scaled-visual {
+  position: absolute;
+}
+
+.dashboard-component-cover {
+  z-index: 1;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.cover-header {
+  inset: 0 0 88% 0;
+}
+
+.cover-sidebar {
+  inset: 14% 76.6% 6.5% 1.8%;
+}
+
+.cover-welcome {
+  inset: 13% 37.5% 27% 20.5%;
+}
+
+.cover-metrics {
+  inset: 13% 0.3% 27.5% 59.5%;
+}
+
+.cover-products {
+  inset: 65% 0.5% 0 20.5%;
+}
+
+.dashboard-scaled-visual {
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dashboard-scaled-visual::before {
+  content: '';
+  position: absolute;
+  background-image: url('/assets/dashboard.png');
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+}
+
+/* Reconstructed dashboard header and authenticated session details. */
+.visual-header-brand {
+  left: 4.2%;
+  top: 0.95%;
+  width: 24.79%;
+  height: 6.06%;
+}
+
+.visual-header-brand::before {
+  left: -3.1vw;
+  top: -1.85vh;
+  width: 74vw;
+  height: 74vh;
+}
+
+.visual-header-account {
+  left: 71.16%;
+  top: 0.92%;
+  width: 26.34%;
+  height: 6.81%;
+}
+
+.visual-header-account::before {
+  left: -45.81vw;
+  top: -1.11vh;
+  width: 74vw;
+  height: 74vh;
+}
+
+.session-header-account {
+  position: absolute;
+  z-index: 4;
+  left: 71.16%;
+  top: 0.92%;
+  width: 14.25%;
+  height: 6.81%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(1px, 0.12vh, 2px);
+  padding: clamp(1px, 0.15vh, 2px) clamp(2px, 0.18vw, 4px);
+  box-sizing: border-box;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.session-header-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2px, 0.2vw, 4px);
+  padding: 0 clamp(3px, 0.28vw, 6px);
+  border-radius: 2px;
+  background: #f0f7f1;
+  font-size: clamp(7px, 0.52vw, 10px);
+  line-height: 1;
+}
+
+.session-header-row:nth-child(2) {
+  background: #f8fbf8;
+}
+
+.session-header-label {
+  color: #2ca44b;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.session-header-value {
+  min-width: 0;
+  overflow: hidden;
+  color: #626b65;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-header-rule {
+  position: absolute;
+  z-index: 2;
+  left: 4.35%;
+  top: 8.15%;
+  width: 92.95%;
+  height: clamp(2px, 0.28vh, 4px);
+  border-radius: 999px;
+  background: #36aa50;
+  pointer-events: none;
+}
+
+/* Dashboard sidebar, welcome panel, metrics, and content-region overlays. */
+.visual-sidebar {
+  left: 3.05%;
+  top: 20.75%;
+  width: 15.75%;
+  height: 56.34%;
+}
+
+.visual-sidebar::before {
+  left: -2.11vw;
+  top: -12.34vh;
+  width: 81.19vw;
+  height: 81.19vh;
+}
+
+.visual-welcome {
+  left: 26.36%;
+  top: 17.59%;
+  width: 32.54%;
+  height: 44.45%;
+}
+
+.visual-welcome::before {
+  left: -19.19vw;
+  top: -11.58vh;
+  width: 84.52vw;
+  height: 84.5vh;
+}
+
+.visual-metrics {
+  left: 65.1%;
+  top: 17.92%;
+  width: 29.85%;
+  height: 43.28%;
+}
+
+.visual-metrics::before {
+  left: -52.13vw;
+  top: -11.34vh;
+  width: 84.05vw;
+  height: 84.03vh;
+}
+
+/* Invisible dashboard hotspots that make the reference artwork interactive. */
+.dashboard-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.dashboard-hotspot {
+  position: absolute;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: clamp(5px, 0.5vw, 11px);
+  outline: none;
+  color: transparent;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 100ms ease;
+}
+
+.dashboard-hotspot:hover {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dashboard-hotspot:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  outline: clamp(1px, 0.12vw, 2px) solid rgba(25, 145, 67, 0.76);
+  outline-offset: clamp(-3px, -0.18vw, -1px);
+}
+
+.dashboard-hotspot:active {
+  transform: translateY(1px);
+  background: transparent;
+  opacity: 0.82;
+}
+
+.sidebar-hotspot {
+  border-radius: 3px;
+}
+
+.sidebar-hotspot:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.sidebar-hotspot.is-active {
+  border-left: clamp(2px, 0.18vw, 4px) solid #32aa52;
+  background: linear-gradient(90deg, rgba(55, 175, 83, 0.1), transparent 72%);
+}
+
+/* Expandable navigation menu attached to the dashboard sidebar. */
+.sidebar-dropdown {
+  position: absolute;
+  z-index: 30;
+  width: clamp(190px, 16.8vw, 325px);
+  overflow: hidden;
+  border: 1px solid rgba(53, 170, 80, 0.42);
+  border-left: clamp(3px, 0.22vw, 5px) solid #35aa50;
+  border-radius: clamp(7px, 0.65vw, 13px);
+  background: rgba(255, 255, 255, 0.985);
+  box-shadow:
+    0 1.1vh 2.8vh rgba(24, 92, 45, 0.14),
+    0 0.2vh 0.6vh rgba(24, 92, 45, 0.08);
+}
+
+.sidebar-dropdown-title {
+  padding: clamp(7px, 0.62vh, 12px) clamp(11px, 0.85vw, 17px);
+  color: #188b3a;
+  border-bottom: 1px solid rgba(53, 170, 80, 0.2);
+  background: linear-gradient(90deg, rgba(219, 240, 219, 0.76), rgba(248, 252, 248, 0.82));
+  font-size: clamp(11px, 0.72vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sidebar-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: clamp(30px, 3.25vh, 42px);
+  padding: 0 clamp(11px, 0.85vw, 17px);
+  border: 0;
+  border-bottom: 1px solid rgba(53, 170, 80, 0.12);
+  color: #505450;
+  background: transparent;
+  font-size: clamp(11px, 0.72vw, 14px);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 130ms ease, background-color 130ms ease, padding-left 130ms ease;
+}
+
+.sidebar-dropdown-item:last-child {
+  border-bottom: 0;
+}
+
+.sidebar-dropdown-item span:last-child {
+  color: #35aa50;
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+.sidebar-dropdown-item:hover,
+.sidebar-dropdown-item:focus-visible {
+  color: #157f34;
+  background: rgba(53, 170, 80, 0.085);
+  padding-left: clamp(14px, 1.05vw, 21px);
+  outline: none;
+}
+
+/* Interactive controls positioned over reference-based portal pages. */
+.page-select,
+.page-action-hitbox {
+  position: absolute;
+  z-index: 5;
+}
+
+.page-select.is-open {
+  z-index: 60;
+}
+
+.page-select-control {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid #43b85d;
+  border-radius: clamp(6px, 0.7vw, 14px);
+  outline: none;
+  background: #f4f8f4;
+  box-shadow: 0 0.25vh 0.55vh rgba(27, 112, 54, 0.13);
+  cursor: pointer;
+}
+
+.page-action-hitbox {
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: clamp(6px, 0.7vw, 14px);
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.page-select-control::after {
+  content: none;
+}
+
+.page-select-control.has-value {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(42px, 2.85vw, 58px) 0 clamp(12px, 0.9vw, 18px);
+  color: #606460;
+  background: #f4f8f4;
+  font-size: clamp(12px, 0.86vw, 17px);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.page-select-control.has-value span {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-select-control.has-value::before {
+  content: none;
+}
+
+.page-select-control::after {
+  content: '';
+  position: absolute;
+  right: clamp(12px, 0.95vw, 19px);
+  top: 50%;
+  width: clamp(7px, 0.55vw, 11px);
+  height: clamp(7px, 0.55vw, 11px);
+  border-right: clamp(2px, 0.12vw, 3px) solid #32a94e;
+  border-bottom: clamp(2px, 0.12vw, 3px) solid #32a94e;
+  transform: translateY(-68%) rotate(45deg);
+  pointer-events: none;
+}
+
+.page-select-menu {
+  position: absolute;
+  z-index: 70;
+  left: 0;
+  top: calc(100% + 1px);
+  width: 100%;
+  max-height: min(27vh, 260px);
+  overflow-y: auto;
+  padding: clamp(3px, 0.3vh, 5px);
+  border: 1px solid rgba(53, 170, 80, 0.46);
+  border-radius: clamp(6px, 0.55vw, 11px);
+  background: rgba(255, 255, 255, 0.995);
+  box-shadow:
+    0 1vh 2.2vh rgba(24, 92, 45, 0.18),
+    0 0.12vh 0.45vh rgba(24, 92, 45, 0.1);
+}
+
+.page-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: clamp(28px, 3.05vh, 39px);
+  padding: 0 clamp(10px, 0.72vw, 15px);
+  border: 0;
+  border-radius: clamp(5px, 0.45vw, 9px);
+  color: #515551;
+  border-bottom: 1px solid rgba(53, 170, 80, 0.11);
+  background: #ffffff;
+  font-size: clamp(11px, 0.72vw, 14px);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.page-select-option:last-child {
+  border-bottom: 0;
+}
+
+.page-select-option:hover,
+.page-select-option:focus-visible,
+.page-select-option[aria-selected='true'] {
+  color: #157f34;
+  background: rgba(53, 170, 80, 0.1);
+  outline: none;
+}
+
+.page-select-option span + span {
+  color: #259d46;
+  font-weight: 800;
+}
+
+.page-input {
+  position: absolute;
+  z-index: 6;
+  border-radius: clamp(6px, 0.7vw, 14px);
+}
+
+.page-input.has-value::before {
+  content: none;
+}
+
+.page-input-field {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 clamp(12px, 0.9vw, 18px);
+  overflow: hidden;
+  border: 1px solid #43b85d;
+  border-radius: inherit;
+  outline: none;
+  color: #606460;
+  background: #f4f8f4;
+  box-shadow: 0 0.25vh 0.55vh rgba(27, 112, 54, 0.13);
+  font: inherit;
+  font-size: clamp(12px, 0.95vw, 19px);
+  line-height: 1.2;
+  caret-color: #188b3a;
+}
+
+.page-input-field:focus {
+  outline: none;
+}
+
+.page-input.is-multiline .page-input-field {
+  padding-top: clamp(9px, 0.82vh, 14px);
+  padding-bottom: clamp(9px, 0.82vh, 14px);
+  resize: none;
+}
+
+.page-action-hitbox:hover {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.page-action-hitbox:focus-visible {
+  border-color: transparent;
+  outline: clamp(1px, 0.12vw, 2px) solid rgba(25, 145, 67, 0.78);
+  outline-offset: clamp(-3px, -0.18vw, -1px);
+}
+
+.page-action-hitbox:active {
+  transform: translateY(1px);
+  opacity: 0.84;
+}
+
+.page-action-hitbox.service-action {
+  border-radius: clamp(12px, 1.25vw, 24px);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.page-action-hitbox.service-action:hover {
+  transform: translateY(-0.3vh) scale(1.012);
+  filter: drop-shadow(0 0.35vh 0.5vh rgba(24, 112, 55, 0.13));
+}
+
+/* Dashboard product carousel, cards, navigation arrows, and animation. */
+.products-carousel {
+  position: absolute;
+  left: 30.08%;
+  top: 65.8%;
+  width: 59.15%;
+  height: 24.61%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.products-carousel::before,
+.products-carousel::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: 1.65vw;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.products-carousel::before {
+  left: 0;
+}
+
+.products-carousel::after {
+  right: 0;
+}
+
+.products-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+  animation: products-move-right 22s linear infinite;
+}
+
+.products-set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.65vw;
+  height: 100%;
+  padding-right: 0.65vw;
+}
+
+.product-card {
+  position: relative;
+  flex: 0 0 13.45vw;
+  width: 13.45vw;
+  height: 24.3vh;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: clamp(8px, 0.9vw, 18px);
+  outline: none;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.product-card:hover {
+  transform: translateY(-0.35vh) scale(1.012);
+  filter: drop-shadow(0 0.35vh 0.45vh rgba(24, 112, 55, 0.14));
+}
+
+.product-card:focus-visible {
+  outline: clamp(1px, 0.12vw, 2px) solid rgba(25, 145, 67, 0.78);
+  outline-offset: clamp(-3px, -0.18vw, -1px);
+}
+
+.products-arrow {
+  position: absolute;
+  top: 77.2%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.7%;
+  height: 7%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: #35aa50;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(30px, 3vw, 58px);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.products-arrow-left {
+  left: 27.1%;
+}
+
+.products-arrow-right {
+  left: 88.65%;
+}
+
+.products-arrow:hover {
+  color: #198d3b;
+  transform: scale(1.12);
+}
+
+.products-arrow:focus-visible {
+  outline: clamp(1px, 0.12vw, 2px) solid rgba(25, 145, 67, 0.78);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+@keyframes products-move-right {
+  from {
+    transform: translateX(-56.4vw);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Stops carousel movement when the operating system requests less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .products-track {
+    animation: none;
+    transform: translateX(-56.4vw);
+  }
+
+  .product-card,
+  .products-arrow {
+    transition: none;
+  }
+}
+
+/* Login reference artwork and the positioned authentication form. */
+.reference-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/assets/login.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.login-form {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.login-form::before {
+  content: '';
+  position: absolute;
+  top: 34.7%;
+  left: 67.6%;
+  width: 27.5%;
+  height: 41.5%;
+  background: rgba(255, 255, 255, 0.97);
+  pointer-events: none;
+}
+
+.login-input,
+.login-button,
+.forgot-password {
+  position: absolute;
+}
+
+.login-input {
+  z-index: 1;
+  left: 70.2%;
+  width: 22.2%;
+  height: 5.6%;
+  min-height: 34px;
+  padding: 0 1%;
+  border: 1px solid rgba(34, 106, 55, 0.7);
+  border-radius: clamp(8px, 0.62vw, 13px);
+  outline: none;
+  color: #3b3b3b;
+  background: #ffffff;
+  box-shadow:
+    0 0.28vh 0 rgba(47, 151, 69, 0.82),
+    0 0.35vh 1.1vh rgba(24, 113, 49, 0.2);
+  font-size: clamp(18px, 1.15vw, 22px);
+  font-weight: 500;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.login-input::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+.login-input:hover {
+  border-color: var(--brand-green-dark);
+}
+
+.login-input:focus {
+  border-color: var(--brand-green-dark);
+  box-shadow:
+    0 0.28vh 0 var(--brand-green),
+    0 0 0 0.18vw rgba(57, 173, 82, 0.16),
+    0 0.4vh 1.4vh rgba(24, 113, 49, 0.22);
+}
+
+.agent-input {
+  top: 37%;
+}
+
+.user-input {
+  top: 45.4%;
+}
+
+.password-input {
+  top: 53.8%;
+}
+
+.forgot-password {
+  z-index: 1;
+  top: 60%;
+  right: 7.6%;
+  width: 9.8%;
+  height: 1.9%;
+  padding: 0 0.15%;
+  border: 0;
+  color: #168d36;
+  background: #ffffff;
+  font-size: clamp(9px, 0.58vw, 12px);
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  cursor: pointer;
+}
+
+.forgot-password:hover,
+.forgot-password:focus-visible {
+  color: #0d6f2a;
+  text-decoration: underline;
+  outline: none;
+}
+
+.login-button {
+  z-index: 1;
+  top: 63.7%;
+  left: 70.2%;
+  width: 22.2%;
+  height: 5.7%;
+  min-height: 36px;
+  border: 1px solid #278d40;
+  border-radius: clamp(8px, 0.62vw, 13px);
+  color: #ffffff;
+  background: #3eb354;
+  box-shadow:
+    0 0.35vh 0 #2e9446,
+    0 0.45vh 1.2vh rgba(24, 113, 49, 0.23);
+  font-size: clamp(18px, 1.15vw, 22px);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 130ms ease,
+    transform 100ms ease,
+    box-shadow 100ms ease;
+}
+
+.login-button:hover {
+  background: #2da94a;
+}
+
+.login-button:focus-visible {
+  outline: 0.2vw solid rgba(45, 169, 74, 0.28);
+  outline-offset: 0.16vw;
+}
+
+.login-button:active {
+  transform: translateY(0.2vh);
+  box-shadow:
+    0 0.15vh 0 #287f3c,
+    0 0.2vh 0.7vh rgba(24, 113, 49, 0.2);
+}
+
+.login-button:disabled,
+.otp-actions button:disabled,
+.ewallet-deposit-button:disabled,
+.ewallet-id-preview-actions button:disabled,
+.ewallet-scan-item button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+}
+
+.login-status {
+  position: absolute;
+  z-index: 2;
+  top: 70.5%;
+  left: 70.2%;
+  width: 22.2%;
+  padding: clamp(7px, 0.7vh, 10px) clamp(9px, 0.65vw, 13px);
+  border: 1px solid #e7a7a7;
+  border-radius: 8px;
+  color: #9f2525;
+  background: rgba(255, 244, 244, 0.98);
+  box-shadow: 0 0.35vh 1vh rgba(120, 22, 22, 0.12);
+  font-size: clamp(9px, 0.6vw, 12px);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+/* OTP verification dialog, digit inputs, messages, and actions. */
+.otp-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(18, 45, 26, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.otp-dialog {
+  width: min(420px, 92vw);
+  padding: 28px;
+  border: 1px solid rgba(48, 165, 73, 0.35);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(10, 62, 29, 0.25);
+}
+
+.otp-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #187c37;
+  background: #e8f6eb;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.otp-dialog h1 {
+  margin: 14px 0 6px;
+  color: #27342b;
+  font-size: 24px;
+}
+
+.otp-dialog p {
+  margin: 0 0 20px;
+  color: #6f7872;
+  font-size: 14px;
+}
+
+.otp-code-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #536057;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.otp-code-slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+
+.otp-digit {
+  min-width: 0;
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  border: 1px solid #d7e8da;
+  border-bottom: 3px solid #45ae5d;
+  border-radius: 10px 10px 5px 5px;
+  outline: none;
+  color: #253329;
+  background: linear-gradient(180deg, #fbfdfb 0%, #f2f8f3 100%);
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 850;
+  line-height: 1;
+  text-align: center;
+  caret-color: #248f42;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease, background 150ms ease;
+}
+
+.otp-digit:hover {
+  border-color: #9bd3a7;
+  border-bottom-color: #319d4c;
+}
+
+.otp-digit:focus {
+  border-color: #248f42;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(47, 171, 77, 0.16);
+  transform: translateY(-1px);
+}
+
+.otp-digit.is-filled {
+  border-color: #79c58a;
+  border-bottom-color: #18883a;
+  background: #f3faf4;
+}
+
+.otp-digit:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+}
+
+.otp-error {
+  margin-top: 10px;
+  color: #a42b2b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.otp-info {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid #b9dfc2;
+  border-radius: 8px;
+  color: #23743a;
+  background: #eff8f1;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.otp-resend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.otp-resend-button {
+  min-width: 126px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #32a94f;
+  border-radius: 8px;
+  color: #21843d;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.otp-resend-button:hover:not(:disabled) { background: #eff8f1; }
+.otp-resend-button:disabled { cursor: not-allowed; opacity: 0.58; }
+.otp-resend-row > span { color: #6e7971; font-size: 11px; font-weight: 650; text-align: right; }
+
+.otp-actions {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.otp-actions button {
+  height: 42px;
+  border: 1px solid #2fa54a;
+  border-radius: 9px;
+  color: #fff;
+  background: #31a94d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.otp-actions button.secondary {
+  color: #267f3c;
+  background: #fff;
+}
+
+/* Native remittance workspace, forms, scanner, summaries, and navigation. */
+.remittance-workspace {
+  position: absolute;
+  z-index: 10;
+  left: 22.85%;
+  top: 12.7%;
+  right: 2.65%;
+  bottom: 1.8%;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  color: #3d4740;
+}
+
+.remit-titlebar {
+  display: flex;
+  flex: 0 0 clamp(62px, 7.1vh, 78px);
+  align-items: center;
+  gap: clamp(10px, 0.85vw, 17px);
+  padding: clamp(8px, 0.7vh, 12px) clamp(14px, 1vw, 20px);
+  border: 1px solid rgba(51, 171, 78, 0.32);
+  border-left: clamp(4px, 0.32vw, 7px) solid #31aa50;
+  border-radius: clamp(12px, 0.85vw, 17px);
+  background: linear-gradient(110deg, #f4faf5 0%, #ffffff 78%);
+  box-shadow: 0 0.35vh 1.1vh rgba(25, 100, 48, 0.08);
+}
+
+.remit-titlebar > button {
+  display: grid;
+  width: clamp(38px, 3vw, 56px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(47, 169, 76, 0.38);
+  border-radius: clamp(8px, 0.58vw, 12px);
+  color: #1d8d3e;
+  background: #fff;
+  font-size: clamp(20px, 1.4vw, 28px);
+  cursor: pointer;
+}
+
+.remit-titlebar > div { min-width: 0; }
+.remit-titlebar span {
+  display: block;
+  color: #15903b;
+  font-size: clamp(7px, 0.48vw, 10px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+.remit-titlebar h1 {
+  margin: 1px 0;
+  color: #273129;
+  font-size: clamp(19px, 1.55vw, 30px);
+  line-height: 1.05;
+}
+.remit-titlebar p {
+  margin: 0;
+  color: #6c776f;
+  font-size: clamp(8px, 0.56vw, 11px);
+}
+.remit-titlebar > b {
+  margin-left: auto;
+  padding: clamp(6px, 0.55vh, 9px) clamp(14px, 1vw, 20px);
+  border: 1px solid rgba(48, 165, 73, 0.34);
+  border-radius: 999px;
+  color: #18873a;
+  background: #edf8ef;
+  font-size: clamp(8px, 0.55vw, 11px);
+  letter-spacing: 0.08em;
+}
+
+.remit-step-tabs {
+  display: grid;
+  flex: 0 0 clamp(42px, 4.7vh, 53px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 0.5vw, 10px);
+  margin: clamp(7px, 0.65vh, 10px) 0;
+}
+.remit-step-tabs button {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 0.48vw, 10px);
+  border: 1px solid rgba(47, 166, 74, 0.24);
+  border-radius: clamp(8px, 0.58vw, 12px);
+  color: #677169;
+  background: #f7faf7;
+  box-shadow: 0 0.25vh 0.65vh rgba(22, 95, 42, 0.07);
+  font-family: inherit;
+  font-size: clamp(9px, 0.65vw, 13px);
+  font-weight: 800;
+  cursor: pointer;
+}
+.remit-step-tabs button span {
+  display: grid;
+  width: clamp(22px, 1.65vw, 31px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 8px;
+  color: #238f41;
+  background: #e8f6eb;
+  font-size: clamp(7px, 0.48vw, 9px);
+}
+.remit-step-tabs button.is-active {
+  border-color: #35aa50;
+  color: #fff;
+  background: #35aa50;
+}
+.remit-step-tabs button.is-active span { color: #238f41; background: #fff; }
+
+.remit-content {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.remit-content.is-receive { margin-top: clamp(7px, 0.65vh, 10px); }
+
+.remit-card,
+.remit-summary-card {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(52, 171, 79, 0.31);
+  border-radius: clamp(10px, 0.72vw, 15px);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 0.32vh 0.9vh rgba(19, 93, 41, 0.08);
+}
+.remit-card { padding: clamp(9px, 0.72vh, 13px) clamp(12px, 0.8vw, 16px); }
+.remit-card-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(8px, 0.58vw, 12px);
+  margin-bottom: clamp(7px, 0.6vh, 10px);
+}
+.remit-card-heading > span {
+  display: grid;
+  width: clamp(29px, 2.2vw, 42px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: clamp(7px, 0.5vw, 10px);
+  color: #fff;
+  background: linear-gradient(140deg, #3ab457, #16893a);
+  box-shadow: 0 0.3vh 0.7vh rgba(24, 130, 57, 0.2);
+  font-size: clamp(7px, 0.47vw, 9px);
+  font-weight: 900;
+}
+.remit-card-heading h2 {
+  margin: 0;
+  color: #28322b;
+  font-size: clamp(11px, 0.82vw, 16px);
+  line-height: 1.05;
+}
+.remit-card-heading p {
+  margin: 2px 0 0;
+  color: #738078;
+  font-size: clamp(7px, 0.45vw, 9px);
+}
+
+.remit-fields {
+  display: grid;
+  min-width: 0;
+  gap: clamp(7px, 0.58vw, 11px);
+}
+.remit-fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.remit-fields.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.remit-fields.compact { gap: clamp(5px, 0.42vw, 8px) clamp(7px, 0.55vw, 11px); }
+.remit-field { display: block; min-width: 0; }
+.remit-field > span {
+  display: block;
+  margin: 0 0 clamp(3px, 0.28vh, 5px) clamp(5px, 0.3vw, 7px);
+  color: #546159;
+  font-size: clamp(7px, 0.47vw, 9px);
+  font-weight: 750;
+}
+.remit-field input,
+.remit-field select {
+  width: 100%;
+  height: clamp(31px, 3.25vh, 39px);
+  padding: 0 clamp(9px, 0.65vw, 13px);
+  border: 1px solid rgba(49, 172, 78, 0.52);
+  border-radius: clamp(8px, 0.55vw, 11px);
+  outline: none;
+  color: #48534b;
+  background: #f4f8f4;
+  box-shadow: 0 0.2vh 0.48vh rgba(27, 102, 47, 0.08);
+  font-family: inherit;
+  font-size: clamp(9px, 0.61vw, 12px);
+}
+.remit-field input:focus,
+.remit-field select:focus {
+  border-color: #1d963f;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(48, 171, 77, 0.13);
+}
+.remit-field input:read-only { color: #556159; background: #eef4ef; }
+.remit-field.span-two { grid-column: span 2; }
+.remit-field.span-three { grid-column: span 3; }
+
+.remit-choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 0.55vw, 11px);
+  margin-bottom: clamp(7px, 0.55vh, 9px);
+}
+.remit-choice-group { min-width: 0; }
+.remit-choice-group > span {
+  display: block;
+  margin: 0 0 3px 5px;
+  color: #536057;
+  font-size: clamp(7px, 0.45vw, 9px);
+  font-weight: 750;
+}
+.remit-choice-group > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.remit-choice-group button {
+  display: flex;
+  min-width: 0;
+  height: clamp(28px, 2.9vh, 35px);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 6px;
+  border: 1px solid rgba(51, 170, 78, 0.35);
+  border-radius: clamp(7px, 0.5vw, 10px);
+  color: #4d5850;
+  background: #f5f9f5;
+  font-family: inherit;
+  font-size: clamp(8px, 0.52vw, 10px);
+  cursor: pointer;
+}
+.remit-choice-group button i {
+  width: clamp(9px, 0.66vw, 13px);
+  aspect-ratio: 1;
+  border: 1px solid #45b25e;
+  border-radius: 50%;
+  background: #fff;
+}
+.remit-choice-group button.is-selected { border-color: #24a047; color: #137934; background: #eaf7ed; font-weight: 800; }
+.remit-choice-group button.is-selected i { border: 3px solid #fff; background: #32aa50; box-shadow: 0 0 0 1px #32aa50; }
+
+.remit-main-layout,
+.remit-receiver-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 2.15fr) minmax(250px, 0.85fr);
+  gap: clamp(9px, 0.72vw, 14px);
+}
+.remit-main-column {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 0.82fr) minmax(0, 1.22fr) minmax(0, 0.92fr);
+  gap: clamp(8px, 0.65vh, 11px);
+}
+.remit-inline-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(7px, 0.6vh, 10px);
+  font-size: clamp(8px, 0.52vw, 10px);
+}
+.remit-inline-status span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #16843a;
+  font-weight: 850;
+}
+.remit-inline-status span i { width: 9px; aspect-ratio: 1; border: 3px solid #fff; border-radius: 50%; background: #36aa50; box-shadow: 0 0 0 1px #36aa50; }
+.remit-inline-status small { color: #7a847d; }
+
+.finance-inputs { align-items: end; }
+.remit-calculate-button {
+  height: clamp(31px, 3.25vh, 39px);
+  align-self: end;
+  border: 1px solid #2fa84d;
+  border-radius: clamp(8px, 0.55vw, 11px);
+  color: #fff;
+  background: linear-gradient(135deg, #3bb356, #218f3f);
+  box-shadow: 0 0.28vh 0.7vh rgba(25, 125, 52, 0.18);
+  font-family: inherit;
+  font-size: clamp(9px, 0.6vw, 12px);
+  font-weight: 850;
+  cursor: pointer;
+}
+.remit-money-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 0.55vw, 11px);
+  margin-top: clamp(8px, 0.65vh, 11px);
+}
+.remit-money-results > div {
+  padding: clamp(6px, 0.55vh, 9px) clamp(9px, 0.65vw, 13px);
+  border: 1px solid #c6e6ce;
+  border-radius: clamp(8px, 0.55vw, 11px);
+  background: #f2f8f3;
+}
+.remit-money-results span,
+.remit-money-results strong { display: block; }
+.remit-money-results span { color: #68736b; font-size: clamp(7px, 0.45vw, 9px); }
+.remit-money-results strong { margin-top: 2px; color: #297b3e; font-size: clamp(10px, 0.72vw, 14px); }
+.remit-money-results .is-total { border-color: #2ea74c; color: #fff; background: #32a94f; }
+.remit-money-results .is-total span,
+.remit-money-results .is-total strong { color: #fff; }
+
+.remit-summary-card { overflow: hidden; background: #f6faf6; }
+.remit-summary-card h2 {
+  margin: 0;
+  padding: clamp(10px, 0.85vh, 14px);
+  color: #fff;
+  background: #35aa50;
+  font-size: clamp(12px, 0.85vw, 17px);
+  text-align: center;
+}
+.remit-summary-section {
+  padding: clamp(5px, 0.48vh, 8px) clamp(10px, 0.75vw, 15px);
+  color: #366b43;
+  background: #d9efdd;
+  font-size: clamp(8px, 0.55vw, 11px);
+}
+.remit-summary-card dl { margin: 0; padding: clamp(8px, 0.7vh, 12px) clamp(11px, 0.82vw, 16px); }
+.remit-summary-card dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 8px;
+  padding: clamp(5px, 0.52vh, 8px) 0;
+  border-bottom: 1px solid #e1ebe3;
+}
+.remit-summary-card dt,
+.remit-summary-card dd { margin: 0; font-size: clamp(8px, 0.55vw, 11px); }
+.remit-summary-card dt { color: #626e66; font-weight: 750; }
+.remit-summary-card dd { overflow: hidden; color: #59655d; text-overflow: ellipsis; text-align: right; white-space: nowrap; }
+.remit-summary-card .is-total dt,
+.remit-summary-card .is-total dd { color: #16843a; font-weight: 900; }
+.remit-summary-mode { margin: 0 clamp(10px, 0.75vw, 15px); padding: clamp(8px, 0.7vh, 12px); border-radius: 9px; color: #2d7540; background: #e7f5ea; font-size: clamp(7px, 0.49vw, 10px); font-weight: 750; text-align: center; }
+
+.remit-sender-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.95fr) minmax(260px, 0.95fr);
+  grid-template-rows: minmax(0, 1.72fr) minmax(0, 0.85fr) minmax(185px, 1.12fr);
+  gap: clamp(8px, 0.6vw, 12px);
+}
+.remit-personal-card { grid-column: 1; grid-row: 1; }
+.remit-personal-fields { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+.remit-personal-card .remit-field input,
+.remit-personal-card .remit-field select { height: clamp(27px, 2.75vh, 33px); }
+.remit-id-card { grid-column: 2; grid-row: 1 / span 2; }
+.remit-address-card { grid-column: 1; grid-row: 2; }
+.remit-address-fields { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+.remit-scanner-card { grid-column: 1 / -1; grid-row: 3; display: flex; flex-direction: column; }
+.remit-scanner-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.remit-scanner-heading .remit-card-heading { margin-bottom: clamp(5px, 0.45vh, 7px); }
+.remit-scanner-card .ewallet-scan-grid { flex: 1; }
+.remit-scanner-card .ewallet-id-preview-card { padding: clamp(4px, 0.35vh, 6px) clamp(6px, 0.45vw, 8px); }
+.remit-scanner-card .ewallet-id-preview-actions { margin-top: clamp(3px, 0.3vh, 5px); }
+
+.remit-receiver-card { padding: clamp(16px, 1.45vh, 24px) clamp(18px, 1.3vw, 26px); }
+.remit-receiver-card > .remit-choice-group { width: min(360px, 55%); margin-bottom: clamp(12px, 1vh, 17px); }
+.receiver-fields { gap: clamp(13px, 1vw, 20px); }
+.remit-review-panel { margin-top: clamp(18px, 1.7vh, 28px); padding: clamp(13px, 1.1vh, 18px); border: 1px solid #bde0c5; border-radius: 12px; background: #eff8f1; }
+.remit-review-panel span { color: #218b3e; font-size: clamp(10px, 0.72vw, 14px); font-weight: 900; }
+.remit-review-panel p { margin: 4px 0 0; color: #69756d; font-size: clamp(8px, 0.54vw, 11px); }
+
+.remit-actions {
+  display: flex;
+  flex: 0 0 clamp(43px, 4.8vh, 54px);
+  align-items: end;
+  justify-content: space-between;
+  padding-top: clamp(7px, 0.62vh, 10px);
+}
+.remit-actions > div { display: flex; gap: 8px; }
+.remit-actions button {
+  min-width: clamp(130px, 10vw, 190px);
+  height: clamp(34px, 3.6vh, 43px);
+  padding: 0 clamp(14px, 1vw, 20px);
+  border: 1px solid #32a94f;
+  border-radius: clamp(8px, 0.55vw, 11px);
+  color: #fff;
+  background: #35aa50;
+  box-shadow: 0 0.3vh 0.75vh rgba(22, 113, 47, 0.18);
+  font-family: inherit;
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 850;
+  cursor: pointer;
+}
+.remit-actions button.secondary { color: #248b40; background: #fff; }
+.remit-actions button:disabled,
+.remit-calculate-button:disabled { cursor: not-allowed; opacity: 0.58; }
+
+.receive-remit-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 2.2fr) minmax(250px, 0.8fr);
+  grid-template-rows: minmax(0, 1fr) clamp(130px, 18vh, 170px);
+  gap: clamp(8px, 0.65vw, 12px);
+}
+.receive-remit-main {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(72px, 0.42fr) minmax(165px, 1fr) minmax(100px, 0.7fr);
+  gap: clamp(7px, 0.58vh, 10px);
+}
+.receive-lookup-card {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(9px, 0.7vw, 14px);
+}
+.receive-lookup-card .remit-card-heading { margin-bottom: 0; }
+.receive-lookup-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 0.32fr); align-items: end; gap: 10px; }
+.receive-choice-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.receive-choice-row .remit-choice-group:first-child { max-width: 260px; }
+.receive-person-fields { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.receive-person-card .remit-card-heading,
+.receive-address-id-card .remit-card-heading { margin-bottom: clamp(4px, 0.35vh, 6px); }
+.receive-person-card .remit-choice-row { margin-bottom: clamp(4px, 0.35vh, 6px); }
+.receive-person-card .remit-choice-group button { height: clamp(25px, 2.6vh, 31px); }
+.receive-person-card .remit-field input,
+.receive-person-card .remit-field select,
+.receive-address-id-card .remit-field input,
+.receive-address-id-card .remit-field select { height: clamp(27px, 2.75vh, 33px); }
+.receive-address-id-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.8fr); gap: clamp(10px, 0.8vw, 16px); height: 100%; }
+.receive-address-fields { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+.receive-id-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.receive-address-id-columns > div:last-child { padding-left: clamp(10px, 0.8vw, 16px); border-left: 1px solid #d4ead9; }
+.receive-scanner-wrap { grid-column: 1 / -1; grid-row: 2; min-width: 0; min-height: 0; }
+.receive-scanner-wrap > .remit-scanner-card { width: 100%; height: 100%; }
+.receive-scanner-wrap .ewallet-id-preview-card {
+  display: grid;
+  grid-template-columns: minmax(64px, 0.72fr) minmax(0, 1.28fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 0.48vw, 9px);
+}
+.receive-scanner-wrap .ewallet-id-preview-frame {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  flex: none;
+}
+.receive-scanner-wrap .ewallet-id-preview-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  margin-top: 0;
+}
+.receive-scanner-wrap .ewallet-id-preview-actions > div { grid-column: 1 / -1; }
+.receive-summary-card p { margin: clamp(12px, 1vh, 18px); padding: clamp(10px, 0.85vh, 14px); border-radius: 10px; color: #53705b; background: #e8f5eb; font-size: clamp(8px, 0.54vw, 11px); line-height: 1.45; }
+
+/* Remittance receipt dialog and its printable customer/agent copies. */
+.remit-receipt-backdrop {
+  position: fixed;
+  z-index: 2500;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2.5vh 2.5vw;
+  background: rgba(16, 44, 24, 0.48);
+  backdrop-filter: blur(5px);
+}
+.remit-receipt-dialog {
+  display: flex;
+  width: min(980px, 82vw);
+  height: min(94vh, 980px);
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #85c693;
+  border-radius: 18px;
+  background: #eef5ef;
+  box-shadow: 0 28px 85px rgba(8, 50, 22, 0.35);
+}
+.remit-receipt-dialog > header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  color: #fff;
+  background: #258f43;
+}
+.remit-receipt-dialog > header span { font-size: 9px; font-weight: 900; letter-spacing: .14em; }
+.remit-receipt-dialog > header h2 { margin: 2px 0; font-size: 21px; }
+.remit-receipt-dialog > header p { margin: 0; font-size: 11px; opacity: .85; }
+.remit-receipt-dialog > header button { width: 36px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 9px; color: #fff; background: rgba(255,255,255,.12); font-size: 23px; cursor: pointer; }
+.remit-receipt-print-page { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
+.remit-receipt-copy { position: relative; width: 100%; min-height: 420px; margin-bottom: 14px; padding: 24px 28px 18px; border: 1px solid #d8e0da; border-radius: 8px; color: #202821; background: #fff; box-shadow: 0 4px 16px rgba(26, 72, 38, .08); }
+.remit-receipt-copy-label { position: absolute; top: 14px; right: 20px; color: #59635b; font-size: 10px; font-weight: 800; }
+.remit-receipt-copy header { display: grid; gap: 4px; justify-items: center; padding: 4px 0 17px; border-bottom: 2px solid #299648; font-size: 15px; }
+.remit-receipt-copy header b { color: #157735; font-size: 13px; }
+.remit-receipt-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 17px 0; }
+.remit-receipt-columns dl { margin: 0; }
+.remit-receipt-columns dl > div { display: grid; grid-template-columns: 43% minmax(0, 1fr); gap: 7px; padding: 5px 0; border-bottom: 1px solid #eef1ee; font-size: 10px; }
+.remit-receipt-columns dt { font-weight: 700; }
+.remit-receipt-columns dd { margin: 0; }
+.remit-receipt-columns .is-money dd { color: #157b36; font-weight: 900; }
+.remit-receipt-signature { padding: 8px 0 20px; font-size: 10px; font-weight: 700; text-align: center; }
+.remit-receipt-copy footer { padding-top: 11px; border-top: 1px solid #dfe6e1; color: #59625b; font-size: 8px; line-height: 1.5; text-align: center; }
+.remit-receipt-dialog > footer { display: flex; flex: 0 0 auto; justify-content: flex-end; gap: 9px; padding: 12px 16px; border-top: 1px solid #cfe1d3; background: #fff; }
+.remit-receipt-dialog > footer button { min-width: 125px; height: 38px; border: 1px solid #278f43; border-radius: 9px; color: #fff; background: #2e9e49; font-family: inherit; font-size: 11px; font-weight: 850; cursor: pointer; }
+.remit-receipt-dialog > footer button.secondary { color: #237f3d; background: #fff; }
+.deposit-receipt-notice { padding: 10px 18px; background: #e8f5eb; color: #237f3d; font-size: 12px; overflow-wrap: anywhere; }
+.deposit-receipt-notice.is-error { background: #fff0f0; color: #a22c2c; }
+.deposit-receipt-dialog button:disabled { opacity: .6; cursor: wait; }
+.deposit-receipt-dialog dd { overflow-wrap: anywhere; }
+.ewallet-last-receipt { margin-left: auto; padding: 10px 14px; border: 1px solid #278f43; border-radius: 9px; background: #fff; color: #237f3d; font-weight: 750; cursor: pointer; }
+
+/* A4 print rules that isolate and size the active remittance receipt. */
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+    html, body, #root { width: 194mm !important; height: 281mm !important; margin: 0 !important; overflow: hidden !important; background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .portal-page,
+  .portal-stage,
+  .remittance-workspace,
+  .remit-receipt-dialog {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .remit-receipt-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 194mm !important;
+    height: 281mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+  .remit-receipt-print-page {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: grid !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3mm !important;
+    width: 194mm !important;
+    height: 281mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+  .remit-receipt-print-page,
+  .remit-receipt-print-page * { visibility: visible !important; }
+  .remit-receipt-copy {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6mm 7mm 4mm !important;
+    overflow: hidden !important;
+    border: 1px solid #bbb;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .remit-receipt-dialog > header,
+  .deposit-receipt-notice,
+  .remit-receipt-dialog > footer { display: none !important; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Repositions the login controls on narrower viewport aspect ratios. */
+@media (max-aspect-ratio: 4 / 3) {
+  .login-input,
+  .login-button {
+    left: 68%;
+    width: 26%;
+  }
+
+  .forgot-password {
+    right: 5.8%;
+  }
+}
+
+/* Minimizes remaining transitions for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* E-Wallet deposit workspace, customer details, scanner, and totals. */
+.ewallet-page-cover {
+  position: absolute;
+  z-index: 1;
+  left: 21.75%;
+  top: 11.75%;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+.ewallet-navigation {
+  z-index: 30;
+  pointer-events: none;
+}
+
+.ewallet-navigation button,
+.ewallet-navigation .sidebar-dropdown {
+  pointer-events: auto;
+}
+
+.ewallet-workspace {
+  position: absolute;
+  z-index: 10;
+  left: 22.85%;
+  top: 12.7%;
+  right: 2.65%;
+  bottom: 1.8%;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  color: #3f4641;
+}
+
+.ewallet-notice {
+  position: absolute;
+  z-index: 80;
+  top: clamp(64px, 7.8vh, 84px);
+  left: 50%;
+  display: flex;
+  width: min(620px, 70%);
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid #87bf93;
+  border-radius: 10px;
+  color: #25643a;
+  background: rgba(241, 250, 243, 0.98);
+  box-shadow: 0 8px 24px rgba(25, 91, 44, 0.16);
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.ewallet-notice.is-error {
+  border-color: #e6a2a2;
+  color: #982d2d;
+  background: rgba(255, 244, 244, 0.98);
+}
+
+.ewallet-notice.is-info {
+  border-color: #a8c6ae;
+  color: #365e40;
+  background: rgba(247, 251, 248, 0.98);
+}
+
+.ewallet-notice button {
+  display: grid;
+  width: 25px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: currentColor;
+  background: rgba(0, 0, 0, 0.045);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.ewallet-titlebar {
+  display: flex;
+  min-height: clamp(58px, 7.2vh, 78px);
+  align-items: center;
+  gap: clamp(10px, 0.8vw, 18px);
+  margin-bottom: clamp(8px, 0.85vh, 13px);
+  padding: 0 clamp(16px, 1.25vw, 25px);
+  border: 1px solid rgba(54, 172, 80, 0.26);
+  border-left: clamp(4px, 0.3vw, 6px) solid #35ac50;
+  border-radius: clamp(10px, 0.8vw, 16px);
+  background: linear-gradient(90deg, #f1f8f1, #fbfdfb 54%, #fff);
+  box-shadow: 0 0.35vh 1.25vh rgba(25, 110, 48, 0.08);
+}
+
+.ewallet-back {
+  display: grid;
+  width: clamp(32px, 2.4vw, 46px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(47, 166, 74, 0.5);
+  border-radius: clamp(8px, 0.58vw, 12px);
+  color: #188c3b;
+  background: #fff;
+  box-shadow: 0 0.25vh 0.8vh rgba(25, 110, 48, 0.1);
+  font-size: clamp(18px, 1.45vw, 28px);
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.ewallet-back:hover,
+.ewallet-back:focus-visible {
+  color: #fff;
+  background: #35ad50;
+  outline: none;
+  transform: translateX(-2px);
+}
+
+.ewallet-titlebar > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.ewallet-eyebrow {
+  display: block;
+  margin-bottom: 2px;
+  color: #258f43;
+  font-size: clamp(8px, 0.5vw, 10px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.ewallet-titlebar h1,
+.ewallet-titlebar p,
+.ewallet-card h2,
+.ewallet-card p,
+.ewallet-cashin-card h2,
+.ewallet-cashin-card p,
+.ewallet-ocr-card h2,
+.ewallet-ocr-card p {
+  margin: 0;
+}
+
+.ewallet-titlebar h1 {
+  color: #2c342e;
+  font-size: clamp(18px, 1.4vw, 28px);
+  line-height: 1.08;
+}
+
+.ewallet-titlebar p {
+  margin-top: 3px;
+  overflow: hidden;
+  color: #7a827c;
+  font-size: clamp(9px, 0.62vw, 12px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ewallet-step {
+  padding: clamp(6px, 0.65vh, 9px) clamp(11px, 0.9vw, 18px);
+  border: 1px solid rgba(48, 167, 74, 0.38);
+  border-radius: 999px;
+  color: #19883a;
+  background: #e9f6eb;
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 800;
+}
+
+.ewallet-layout {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 2.03fr) minmax(280px, 0.97fr);
+  grid-template-rows: minmax(0, 1fr) clamp(275px, 28vh, 315px);
+  gap: clamp(8px, 0.8vh, 13px) clamp(9px, 0.75vw, 15px);
+}
+
+.ewallet-left-column,
+.ewallet-right-column {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  gap: clamp(8px, 0.8vh, 13px);
+}
+
+.ewallet-left-column { grid-template-rows: minmax(0, 2.02fr) minmax(0, 1fr); }
+.ewallet-right-column { grid-template-rows: minmax(0, 0.79fr) minmax(0, 1fr); }
+
+.ewallet-card,
+.ewallet-ocr-card {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(55, 174, 82, 0.35);
+  border-radius: clamp(11px, 0.82vw, 17px);
+  background: linear-gradient(145deg, rgba(247, 251, 247, 0.98), #fff 60%);
+  box-shadow: 0 0.32vh 0.9vh rgba(25, 101, 45, 0.08);
+}
+
+.ewallet-card { padding: clamp(10px, 0.92vh, 15px) clamp(12px, 0.85vw, 18px); }
+
+.ewallet-card-heading,
+.ewallet-ocr-heading > div:first-child,
+.ewallet-cashin-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.6vw, 12px);
+}
+
+.ewallet-card-heading { margin-bottom: clamp(7px, 0.65vh, 10px); }
+.ewallet-card-heading.compact { margin-bottom: clamp(6px, 0.55vh, 9px); }
+
+.ewallet-card-icon {
+  display: grid;
+  width: clamp(26px, 1.9vw, 36px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: clamp(7px, 0.48vw, 10px);
+  color: #fff;
+  background: linear-gradient(145deg, #42ba5a, #228f42);
+  box-shadow: 0 0.25vh 0.55vh rgba(21, 114, 49, 0.22);
+  font-size: clamp(8px, 0.48vw, 10px);
+  font-weight: 900;
+}
+
+.ewallet-card-heading h2,
+.ewallet-ocr-heading h2,
+.ewallet-cashin-heading h2 {
+  color: #354038;
+  font-size: clamp(12px, 0.82vw, 16px);
+  line-height: 1.12;
+}
+
+.ewallet-card-heading p,
+.ewallet-ocr-heading p,
+.ewallet-cashin-heading p {
+  margin-top: 2px;
+  color: #7b837e;
+  font-size: clamp(8px, 0.52vw, 10px);
+}
+
+.ewallet-choice-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.84fr 1.06fr;
+  gap: clamp(6px, 0.5vw, 10px);
+  margin-bottom: clamp(7px, 0.7vh, 11px);
+}
+
+.ewallet-choice-group { min-width: 0; }
+
+.ewallet-choice-title,
+.ewallet-field > span,
+.ewallet-amount-field > span {
+  display: block;
+  margin: 0 0 clamp(3px, 0.28vh, 5px) 2px;
+  color: #5f6861;
+  font-size: clamp(8px, 0.55vw, 11px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ewallet-choice-options {
+  display: flex;
+  min-width: 0;
+  gap: clamp(4px, 0.3vw, 6px);
+}
+
+.ewallet-choice {
+  display: flex;
+  min-width: 0;
+  height: clamp(27px, 2.9vh, 35px);
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.3vw, 6px);
+  padding: 0 clamp(5px, 0.4vw, 8px);
+  border: 1px solid rgba(54, 168, 79, 0.34);
+  border-radius: clamp(6px, 0.46vw, 9px);
+  color: #626963;
+  background: #f5f9f5;
+  font-size: clamp(8px, 0.55vw, 11px);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ewallet-radio {
+  position: relative;
+  width: clamp(10px, 0.7vw, 14px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border: 1px solid #68bd78;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ewallet-choice.is-selected {
+  border-color: #2da84a;
+  color: #177d35;
+  background: #e6f5e9;
+  box-shadow: 0 0.18vh 0.5vh rgba(24, 121, 52, 0.12);
+}
+
+.ewallet-choice.is-selected .ewallet-radio::after {
+  content: '';
+  position: absolute;
+  inset: 23%;
+  border-radius: 50%;
+  background: #2eaa4c;
+}
+
+.ewallet-choice:hover,
+.ewallet-choice:focus-visible {
+  border-color: #2fa94c;
+  color: #177d35;
+  outline: none;
+}
+
+.ewallet-fields {
+  display: grid;
+  min-width: 0;
+  gap: clamp(6px, 0.62vh, 10px) clamp(7px, 0.55vw, 11px);
+}
+
+.ewallet-fields-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ewallet-fields-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ewallet-field { display: block; min-width: 0; }
+
+.ewallet-field input,
+.ewallet-field select,
+.ewallet-amount-field input {
+  display: block;
+  width: 100%;
+  height: clamp(29px, 3.15vh, 38px);
+  min-width: 0;
+  padding: 0 clamp(9px, 0.65vw, 13px);
+  border: 1px solid #63bd76;
+  border-radius: clamp(7px, 0.55vw, 11px);
+  outline: none;
+  color: #454d47;
+  background: #f4f8f4;
+  box-shadow: 0 0.18vh 0.45vh rgba(25, 110, 48, 0.1);
+  font-family: inherit;
+  font-size: clamp(9px, 0.62vw, 12px);
+}
+
+.ewallet-field select { padding-right: clamp(22px, 1.55vw, 31px); cursor: pointer; }
+
+.ewallet-field input:hover,
+.ewallet-field select:hover,
+.ewallet-amount-field input:hover { border-color: #2fa84b; }
+
+.ewallet-field input:focus,
+.ewallet-field select:focus,
+.ewallet-amount-field input:focus {
+  border-color: #218e3f;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(49, 170, 76, 0.16);
+}
+
+.ewallet-cashin-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(12px, 1vh, 17px) clamp(14px, 1vw, 20px);
+  overflow: hidden;
+  border: 1px solid #248f41;
+  border-radius: clamp(11px, 0.82vw, 17px);
+  color: #fff;
+  background: radial-gradient(circle at 88% 10%, rgba(255,255,255,.14), transparent 32%), linear-gradient(145deg, #36aa50, #177b37);
+  box-shadow: 0 0.5vh 1.4vh rgba(21, 104, 46, 0.2);
+}
+
+.ewallet-cashin-heading > span {
+  display: grid;
+  width: clamp(30px, 2.3vw, 44px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.54);
+  border-radius: clamp(8px, 0.55vw, 11px);
+  color: #18803a;
+  background: #fff;
+  font-size: clamp(17px, 1.25vw, 24px);
+  font-weight: 900;
+}
+
+.ewallet-cashin-heading h2,
+.ewallet-cashin-heading p { color: #fff; }
+.ewallet-cashin-heading p { opacity: .8; }
+.ewallet-amount-field { display: block; margin-top: clamp(9px, 1vh, 15px); }
+.ewallet-amount-field > span { color: rgba(255,255,255,.86); }
+
+.ewallet-amount-field input {
+  height: clamp(38px, 4.3vh, 52px);
+  border-color: rgba(255,255,255,.62);
+  color: #1f6333;
+  background: #fff;
+  font-size: clamp(15px, 1.12vw, 22px);
+  font-weight: 800;
+  text-align: center;
+}
+
+.ewallet-amount-field input::placeholder { color: #9caf9f; }
+
+.ewallet-currency {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 0.45vw, 9px);
+  margin-top: clamp(7px, 0.7vh, 11px);
+}
+
+.ewallet-currency button {
+  display: flex;
+  height: clamp(29px, 3.2vh, 39px);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: clamp(7px, 0.5vw, 10px);
+  color: rgba(255,255,255,.82);
+  background: rgba(255,255,255,.08);
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ewallet-currency button.is-selected,
+.ewallet-currency button:hover,
+.ewallet-currency button:focus-visible {
+  border-color: #fff;
+  color: #187b37;
+  background: #fff;
+  outline: none;
+}
+
+.ewallet-deposit-button {
+  display: flex;
+  width: 100%;
+  min-height: clamp(32px, 3.65vh, 44px);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 clamp(12px, 0.9vw, 18px);
+  border: 0;
+  border-radius: clamp(8px, 0.58vw, 12px);
+  color: #177a36;
+  background: #fff;
+  box-shadow: 0 0.25vh 0.75vh rgba(4, 65, 25, 0.2);
+  font-size: clamp(10px, 0.68vw, 13px);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.ewallet-deposit-button:hover,
+.ewallet-deposit-button:focus-visible { outline: none; transform: translateY(-1px); }
+
+.ewallet-ocr-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  padding: clamp(9px, 0.78vh, 13px) clamp(12px, 0.9vw, 18px);
+}
+
+.ewallet-ocr-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(7px, 0.65vh, 10px);
+}
+
+.ewallet-scanner-status {
+  display: flex;
+  max-width: 38%;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  padding: clamp(5px, 0.5vh, 8px) clamp(9px, 0.72vw, 14px);
+  border: 1px solid rgba(51, 171, 78, 0.3);
+  border-radius: 999px;
+  color: #327144;
+  background: #edf7ee;
+  font-size: clamp(8px, 0.52vw, 10px);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ewallet-scanner-status i {
+  width: 8px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #35ad50;
+  box-shadow: 0 0 0 3px rgba(53, 173, 80, 0.13);
+}
+
+.ewallet-scan-grid {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(8px, 0.65vw, 13px);
+}
+
+.ewallet-id-preview-card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(6px, 0.55vh, 9px) clamp(7px, 0.58vw, 11px);
+  border: 1px solid rgba(57, 171, 82, 0.28);
+  border-radius: clamp(8px, 0.6vw, 12px);
+  background: #f5f9f5;
+}
+
+.ewallet-id-preview-frame {
+  position: relative;
+  display: grid;
+  width: auto;
+  height: 0;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  flex: 1 1 0;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  border: 1px dashed rgba(45, 161, 72, 0.58);
+  border-radius: clamp(6px, 0.48vw, 10px);
+  background:
+    linear-gradient(135deg, rgba(56, 174, 82, 0.035) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(315deg, rgba(56, 174, 82, 0.035) 25%, #ffffff 25%) 0 0 / 12px 12px;
+  color: inherit;
+  font-family: inherit;
+  cursor: default;
+}
+
+.ewallet-id-preview-frame:disabled { opacity: 1; }
+
+.ewallet-id-preview-frame.has-image {
+  border-style: solid;
+  border-color: #37aa51;
+  background: #ffffff;
+  box-shadow: 0 0.25vh 0.7vh rgba(24, 112, 49, 0.12);
+  cursor: zoom-in;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.ewallet-id-preview-frame.has-image:hover,
+.ewallet-id-preview-frame.has-image:focus-visible {
+  border-color: #16883a;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(47, 171, 77, 0.14), 0 0.5vh 1.1vh rgba(24, 112, 49, 0.16);
+  transform: translateY(-1px);
+}
+
+.ewallet-id-preview-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.ewallet-id-preview-empty {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #6d7b70;
+  text-align: center;
+}
+
+.ewallet-id-preview-empty > span {
+  display: grid;
+  width: clamp(24px, 1.75vw, 34px);
+  aspect-ratio: 1.35 / 1;
+  place-items: center;
+  margin-bottom: clamp(2px, 0.22vh, 4px);
+  border: 1px solid rgba(42, 160, 70, 0.4);
+  border-radius: 4px;
+  color: #259446;
+  background: #edf7ef;
+  font-size: clamp(7px, 0.43vw, 9px);
+  font-weight: 900;
+}
+
+.ewallet-id-preview-empty strong {
+  font-size: clamp(8px, 0.52vw, 10px);
+}
+
+.ewallet-id-preview-empty small {
+  max-width: 94%;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #8a928c;
+  font-size: clamp(6px, 0.4vw, 8px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ewallet-id-preview-actions {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(58px, 0.52fr) minmax(58px, 0.52fr);
+  align-items: center;
+  gap: clamp(5px, 0.4vw, 8px);
+  margin-top: clamp(5px, 0.5vh, 8px);
+}
+
+.ewallet-id-preview-actions > div {
+  min-width: 0;
+}
+
+.ewallet-id-preview-actions strong,
+.ewallet-id-preview-actions small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ewallet-id-preview-actions strong {
+  color: #3e4841;
+  font-size: clamp(9px, 0.6vw, 12px);
+}
+
+.ewallet-id-preview-actions small {
+  margin-top: 2px;
+  color: #818882;
+  font-size: clamp(7px, 0.44vw, 9px);
+}
+
+.ewallet-id-preview-actions button,
+.ewallet-upload-button {
+  display: flex;
+  min-width: 0;
+  height: clamp(26px, 2.75vh, 33px);
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(6px, 0.45vw, 9px);
+  border: 1px solid #36aa50;
+  border-radius: clamp(6px, 0.45vw, 9px);
+  color: #ffffff;
+  background: #36aa50;
+  font-size: clamp(8px, 0.5vw, 10px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ewallet-upload-button {
+  color: #1c873b;
+  background: #ffffff;
+}
+
+.ewallet-upload-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ewallet-id-preview-actions button:hover,
+.ewallet-id-preview-actions button:focus-visible,
+.ewallet-upload-button:hover,
+.ewallet-upload-button:focus-within {
+  border-color: #177b36;
+  color: #ffffff;
+  background: #177b36;
+  outline: none;
+}
+
+.ewallet-scan-item {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(6px, 0.48vw, 9px);
+  padding: clamp(6px, 0.6vh, 10px) clamp(8px, 0.65vw, 13px);
+  border: 1px solid rgba(57, 171, 82, 0.25);
+  border-radius: clamp(8px, 0.6vw, 12px);
+  background: #f5f9f5;
+}
+
+.ewallet-scan-icon {
+  display: grid;
+  width: clamp(28px, 2.25vw, 43px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(46, 164, 73, 0.35);
+  border-radius: 9px;
+  color: #218d40;
+  background: #fff;
+  font-size: clamp(7px, 0.44vw, 9px);
+  font-weight: 900;
+}
+
+.ewallet-scan-item div { min-width: 0; }
+.ewallet-scan-item strong,
+.ewallet-scan-item small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ewallet-scan-item strong { color: #3e4841; font-size: clamp(9px, 0.62vw, 12px); }
+.ewallet-scan-item small { margin-top: 2px; color: #818882; font-size: clamp(7px, 0.46vw, 9px); }
+
+.ewallet-scan-item button,
+.ewallet-passport-upload {
+  display: flex;
+  min-width: clamp(42px, 3.25vw, 63px);
+  height: clamp(26px, 2.75vh, 33px);
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(7px, 0.48vw, 10px);
+  border: 1px solid #36aa50;
+  border-radius: 8px;
+  color: #fff;
+  background: #36aa50;
+  font-size: clamp(8px, 0.52vw, 10px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ewallet-passport-upload {
+  position: relative;
+  color: #1c873b;
+  background: #fff;
+}
+
+.ewallet-passport-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ewallet-scan-item button:hover,
+.ewallet-scan-item button:focus-visible,
+.ewallet-passport-upload:hover,
+.ewallet-passport-upload:focus-within { border-color: #177b36; color: #fff; background: #177b36; outline: none; }
+
+/* Full-screen viewer for scanned identity and passport images. */
+.ewallet-image-viewer {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 2vw, 38px);
+  background: rgba(10, 27, 16, 0.76);
+  backdrop-filter: blur(7px);
+  animation: ewallet-viewer-fade 150ms ease-out;
+}
+
+.ewallet-image-dialog {
+  display: flex;
+  width: min(92vw, 1580px);
+  height: min(90vh, 930px);
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(81, 190, 105, 0.58);
+  border-radius: clamp(13px, 0.9vw, 19px);
+  background: #f9fcfa;
+  box-shadow: 0 28px 90px rgba(0, 24, 8, 0.42);
+  animation: ewallet-viewer-rise 180ms ease-out;
+}
+
+.ewallet-image-dialog-header {
+  display: flex;
+  min-height: clamp(68px, 8vh, 88px);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(12px, 1.3vh, 18px) clamp(16px, 1.35vw, 26px);
+  border-bottom: 1px solid rgba(53, 169, 78, 0.26);
+  background: linear-gradient(90deg, #f0f8f1, #ffffff);
+}
+
+.ewallet-image-dialog-header > div:first-child { min-width: 0; }
+
+.ewallet-image-dialog-header span {
+  display: block;
+  color: #248f43;
+  font-size: clamp(8px, 0.5vw, 10px);
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.ewallet-image-dialog-header h2 {
+  margin: 2px 0 0;
+  color: #27362c;
+  font-size: clamp(17px, 1.25vw, 24px);
+  line-height: 1.1;
+}
+
+.ewallet-image-dialog-header p {
+  margin: 3px 0 0;
+  color: #748078;
+  font-size: clamp(8px, 0.58vw, 11px);
+}
+
+.ewallet-image-tools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(5px, 0.4vw, 8px);
+}
+
+.ewallet-image-tools button,
+.ewallet-image-tools output {
+  display: grid;
+  min-width: clamp(34px, 2.25vw, 43px);
+  height: clamp(32px, 3.7vh, 42px);
+  place-items: center;
+  padding: 0 9px;
+  border: 1px solid rgba(47, 164, 73, 0.46);
+  border-radius: 9px;
+  color: #1b823a;
+  background: #fff;
+  font-family: inherit;
+  font-size: clamp(10px, 0.72vw, 14px);
+  font-weight: 850;
+}
+
+.ewallet-image-tools button { cursor: pointer; }
+.ewallet-image-tools button.fit { min-width: clamp(46px, 3.2vw, 62px); }
+.ewallet-image-tools button.close {
+  min-width: clamp(34px, 2.25vw, 43px);
+  margin-left: clamp(3px, 0.3vw, 6px);
+  border-color: #dca2a2;
+  color: #a92d2d;
+  background: #fff6f6;
+  font-size: clamp(18px, 1.25vw, 24px);
+}
+
+.ewallet-image-tools button:hover,
+.ewallet-image-tools button:focus-visible {
+  border-color: #1d8d3d;
+  color: #fff;
+  background: #299f48;
+  outline: none;
+}
+
+.ewallet-image-tools button.close:hover,
+.ewallet-image-tools button.close:focus-visible {
+  border-color: #a62f2f;
+  background: #b83b3b;
+}
+
+.ewallet-image-tools button:disabled {
+  color: #9aa39c;
+  background: #f0f3f1;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.ewallet-image-canvas {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(12px, 1.4vw, 26px);
+  background:
+    radial-gradient(circle at center, rgba(59, 95, 68, 0.34), transparent 62%),
+    #142019;
+  scrollbar-color: #5fb774 #26382c;
+}
+
+.ewallet-image-canvas img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.36);
+  user-select: none;
+}
+
+/* Image-viewer entrance animations. */
+@keyframes ewallet-viewer-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ewallet-viewer-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ewallet-method-hitbox {
+  position: absolute;
+  z-index: 80;
+  left: 35.8%;
+  top: 25.2%;
+  width: 13.8%;
+  height: 4.2%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ewallet-method-hitbox:focus-visible {
+  outline: 2px solid rgba(41, 164, 70, 0.7);
+  outline-offset: -2px;
+}
+
+/* Compact E-Wallet layout for smaller windows. */
+@media (max-width: 1366px), (max-height: 800px) {
+  .ewallet-workspace { left: 22.35%; right: 1.7%; }
+  .ewallet-titlebar { min-height: 52px; margin-bottom: 6px; }
+  .ewallet-layout,
+  .ewallet-left-column,
+  .ewallet-right-column { gap: 6px; }
+  .ewallet-layout { grid-template-columns: minmax(0, 1.95fr) minmax(250px, 1fr); grid-template-rows: minmax(0, 1fr) 160px; }
+  .ewallet-left-column { grid-template-rows: minmax(0, 1.95fr) minmax(0, 0.95fr); }
+  .ewallet-right-column { grid-template-rows: minmax(0, 1.02fr) minmax(0, 0.98fr); }
+  .ewallet-card { padding: 5px 9px; }
+  .ewallet-card-heading,
+  .ewallet-card-heading.compact,
+  .ewallet-choice-row,
+  .ewallet-ocr-heading { margin-bottom: 3px; }
+  .ewallet-fields { gap: 3px 6px; }
+  .ewallet-field input,
+  .ewallet-field select { height: 27px; }
+  .ewallet-choice { height: 25px; }
+  .ewallet-scan-item { padding: 5px 7px; }
+  .ewallet-id-preview-card {
+    padding: 5px 6px;
+  }
+  .ewallet-id-preview-frame { width: 68px; height: 68px; flex: 0 0 68px; }
+  .ewallet-id-preview-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(45px, 0.55fr) minmax(45px, 0.55fr);
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .ewallet-id-preview-empty small { display: none; }
+  .ewallet-id-preview-actions small { display: none; }
+}
+
+/* PDF-faithful remittance page refinements based on reference pages 3-6. */
+.remittance-workspace {
+  left: 22.85%;
+  top: 17.8%;
+  right: 2.65%;
+  bottom: 1.8%;
+}
+
+.remittance-workspace > .ewallet-notice {
+  top: 4.8vh;
+}
+
+.remit-step-tabs {
+  width: calc(72.4% - 7px);
+  flex: 0 0 clamp(44px, 5.2vh, 57px);
+  gap: 0;
+  margin: 0 0 clamp(7px, 0.65vh, 10px);
+}
+
+.remit-step-tabs button {
+  border: 0;
+  border-bottom: 1px solid rgba(57, 174, 82, 0.32);
+  border-radius: 0 0 clamp(24px, 1.8vw, 36px) 0;
+  color: #555d57;
+  background: #fff;
+  box-shadow: 0 0.35vh 0.7vh rgba(27, 104, 47, 0.12);
+  font-size: clamp(9px, 0.62vw, 12px);
+  font-weight: 750;
+}
+
+.remit-step-tabs button:hover,
+.remit-step-tabs button:focus-visible,
+.remit-step-tabs button.is-active {
+  color: #219442;
+  background: #fff;
+  outline: none;
+}
+
+.remit-content,
+.remit-content.is-receive {
+  margin: 0;
+  overflow: hidden;
+}
+
+.pdf-remit-layout {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 2.08fr) minmax(245px, 0.82fr);
+  gap: clamp(10px, 0.8vw, 16px);
+}
+
+.pdf-remit-form,
+.pdf-sender-form,
+.pdf-receiver-form,
+.pdf-receive-form {
+  min-width: 0;
+  min-height: 0;
+}
+
+.pdf-main-form {
+  display: grid;
+  grid-template-rows: repeat(3, max-content);
+  align-content: start;
+  gap: clamp(10px, 1.15vh, 18px);
+}
+
+.pdf-form-section {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(5px, 0.48vh, 8px) 0 clamp(9px, 0.82vh, 13px);
+  border-bottom: clamp(2px, 0.16vw, 3px) solid #35a94f;
+  background: transparent;
+}
+
+.pdf-form-section:last-child { border-bottom: 0; }
+.pdf-form-section h2,
+.pdf-receiver-form > h2,
+.pdf-inline-heading {
+  margin: 0 0 clamp(7px, 0.62vh, 10px);
+  color: #3e4741;
+  font-size: clamp(10px, 0.72vw, 14px);
+  font-weight: 750;
+}
+
+.pdf-receiving-section {
+  display: grid;
+  align-content: center;
+  gap: clamp(7px, 0.62vh, 10px);
+}
+
+.pdf-receiving-section > .pdf-check-group,
+.pdf-receiving-section > .remit-fields,
+.pdf-finance-inputs,
+.pdf-financial-section > .remit-money-results,
+.pdf-purpose-section > .remit-fields {
+  width: min(100%, 980px);
+}
+
+.pdf-check-group > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #566159;
+  font-size: clamp(8px, 0.54vw, 10px);
+  font-weight: 750;
+}
+
+.pdf-check-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #4d5750;
+  font-size: clamp(9px, 0.61vw, 12px);
+}
+
+.pdf-check-group input {
+  width: clamp(14px, 0.95vw, 18px);
+  aspect-ratio: 1;
+  accent-color: #35aa50;
+}
+
+.pdf-financial-section {
+  display: grid;
+  align-content: center;
+}
+
+.pdf-finance-inputs {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(7px, 0.55vw, 11px);
+}
+
+.pdf-purpose-section {
+  display: grid;
+  align-content: center;
+}
+
+.pdf-purpose-section > .pdf-purpose-fields {
+  width: min(100%, 680px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(9px, 0.78vh, 13px);
+}
+
+.pdf-main-form .remit-field input,
+.pdf-main-form .remit-field select,
+.pdf-main-form .remit-calculate-button {
+  height: clamp(42px, 4.25vh, 50px);
+  padding-inline: clamp(12px, 0.82vw, 16px);
+  font-size: clamp(11px, 0.7vw, 14px);
+}
+
+.pdf-main-form .remit-field > span,
+.pdf-main-form .pdf-check-group > span {
+  font-size: clamp(8px, 0.52vw, 10px);
+}
+
+.pdf-main-form .remit-money-results > div {
+  display: grid;
+  min-height: clamp(50px, 5vh, 58px);
+  align-content: center;
+}
+
+.pdf-main-form .remit-money-results {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pdf-main-form .remit-field textarea {
+  height: clamp(62px, 6.1vh, 74px);
+  font-size: clamp(11px, 0.7vw, 14px);
+}
+
+.remit-field textarea {
+  display: block;
+  width: 100%;
+  height: clamp(48px, 5.2vh, 63px);
+  min-height: 0;
+  resize: none;
+  padding: clamp(8px, 0.62vw, 12px);
+  border: 1px solid rgba(49, 172, 78, 0.52);
+  border-radius: clamp(8px, 0.55vw, 11px);
+  outline: none;
+  color: #48534b;
+  background: #f4f8f4;
+  box-shadow: 0 0.2vh 0.48vh rgba(27, 102, 47, 0.08);
+  font-family: inherit;
+  font-size: clamp(9px, 0.61vw, 12px);
+}
+
+.remit-field textarea:focus {
+  border-color: #1d963f;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(48, 171, 77, 0.13);
+}
+
+.pdf-remit-summary {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(51, 164, 75, 0.26);
+  border-radius: 0;
+  background: #f6faf6;
+  box-shadow: none;
+}
+
+.pdf-remit-summary h2 {
+  padding: clamp(7px, 0.65vh, 10px);
+  font-size: clamp(11px, 0.78vw, 15px);
+}
+
+.pdf-remit-summary .remit-summary-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pdf-remit-summary .remit-summary-section span {
+  overflow: hidden;
+  color: #5e6b61;
+  font-size: clamp(7px, 0.49vw, 10px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-remit-summary dl {
+  padding-top: clamp(5px, 0.45vh, 7px);
+  padding-bottom: clamp(5px, 0.45vh, 7px);
+}
+
+.pdf-remit-summary dl > div {
+  padding: clamp(4px, 0.4vh, 6px) 0;
+  border-bottom: 0;
+}
+
+.pdf-remit-summary .remit-summary-mode {
+  margin-top: 5px;
+  border-radius: 0;
+}
+
+.pdf-sender-form {
+  display: grid;
+  grid-template-rows: minmax(0, 1.68fr) minmax(180px, 0.92fr);
+  gap: clamp(8px, 0.65vh, 11px);
+}
+
+.pdf-sender-top {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(225px, 0.78fr);
+  gap: clamp(8px, 0.65vw, 12px);
+}
+
+.pdf-sender-left {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1.75fr) minmax(0, 0.78fr);
+  gap: clamp(8px, 0.62vh, 10px);
+}
+
+.pdf-sender-form .ewallet-card {
+  padding: clamp(7px, 0.62vh, 10px) clamp(9px, 0.68vw, 13px);
+}
+
+.pdf-sender-form .remit-card-heading { margin-bottom: clamp(5px, 0.42vh, 7px); }
+.pdf-sender-form .remit-card-heading > span { width: clamp(25px, 1.8vw, 34px); }
+.pdf-sender-form .remit-field input,
+.pdf-sender-form .remit-field select { height: clamp(27px, 2.8vh, 34px); }
+.pdf-sender-form .remit-choice-group button { height: clamp(25px, 2.6vh, 31px); }
+.pdf-sender-personal-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.pdf-sender-id { align-self: stretch; }
+
+.pdf-sender-scanner,
+.pdf-sender-scanner > .remit-scanner-card {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.pdf-sender-scanner > .remit-scanner-card,
+.pdf-receive-scanner > .remit-scanner-card {
+  display: flex;
+  padding: clamp(6px, 0.52vh, 9px) clamp(8px, 0.62vw, 12px);
+  border-radius: clamp(10px, 0.7vw, 14px);
+  flex-direction: column;
+}
+
+.pdf-sender-scanner .ewallet-scan-grid,
+.pdf-receive-scanner .ewallet-scan-grid { flex: 1; }
+.pdf-sender-scanner .ewallet-id-preview-card,
+.pdf-receive-scanner .ewallet-id-preview-card { padding: 4px 6px; }
+.pdf-sender-scanner .ewallet-id-preview-actions,
+.pdf-receive-scanner .ewallet-id-preview-actions { margin-top: 4px; }
+
+.pdf-receiver-form {
+  padding: clamp(12px, 1.1vh, 18px) 0;
+}
+
+.pdf-receiver-stack {
+  display: grid;
+  width: min(100%, clamp(380px, 31vw, 520px));
+  gap: clamp(10px, 0.9vh, 15px);
+}
+.pdf-receiver-fields {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 0.9vh, 15px);
+}
+.pdf-receiver-fields .remit-field input,
+.pdf-receiver-fields .remit-field select {
+  height: clamp(44px, 4.8vh, 56px);
+  padding-inline: clamp(12px, 0.85vw, 17px);
+  font-size: clamp(11px, 0.72vw, 14px);
+}
+.pdf-receiver-fields .remit-field > span {
+  font-size: clamp(9px, 0.57vw, 11px);
+}
+.pdf-receiver-stack > .remit-choice-group > span { font-size: clamp(9px, 0.57vw, 11px); }
+.pdf-receiver-stack > .remit-choice-group button {
+  height: clamp(44px, 4.8vh, 56px);
+  font-size: clamp(10px, 0.68vw, 13px);
+}
+.pdf-receiver-fields .receiver-phone-fields {
+  width: 100%;
+  grid-template-columns: minmax(135px, 0.42fr) minmax(0, 0.58fr);
+  gap: clamp(8px, 0.65vw, 12px);
+}
+
+.cash-out-heading { flex: 0 0 auto; margin-bottom: 8px; }
+.cash-out-heading h1 { margin: 0; color: #248b40; font-size: clamp(18px, 1.35vw, 26px); }
+.cash-out-heading p, .cash-out-summary-help { margin: 4px 0; color: #56645a; font-size: clamp(10px, .7vw, 14px); }
+.payout-fields { border: 0; padding: 0; margin: 0; }
+.cash-out-confirmation { width: min(520px, 90vw); padding: 28px; border-radius: 18px; background: #fff; color: #263b2c; box-shadow: 0 15px 60px #0003; }
+.cash-out-confirmation h2 { margin-top: 0; color: #248b40; }
+.cash-out-confirmation p { color: #56645a; }
+.cash-out-confirmation dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e3ebe5; }
+.cash-out-confirmation dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; text-align: right; }
+.cash-out-confirmation .is-total { color: #248b40; font-size: 20px; }
+.cash-out-confirmation footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.cash-out-confirmation button { padding: 12px 18px; border: 1px solid #248b40; border-radius: 8px; background: #248b40; color: #fff; font-weight: 700; cursor: pointer; }
+.cash-out-confirmation button.secondary { background: #fff; color: #248b40; }
+.pdf-receive-layout { grid-template-columns: minmax(0, 2.12fr) minmax(245px, 0.78fr); }
+.pdf-receive-form {
+  display: grid;
+  grid-template-rows: clamp(57px, 6.4vh, 72px) minmax(270px, 1.42fr) minmax(210px, 1fr);
+  gap: clamp(7px, 0.58vh, 10px);
+}
+
+.pdf-receive-lookup {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding-bottom: clamp(6px, 0.55vh, 9px);
+  border-bottom: 2px solid #35a94f;
+  color: #4b554e;
+  font-size: clamp(9px, 0.61vw, 12px);
+}
+
+.pdf-receive-lookup .receive-lookup-row {
+  grid-template-columns: minmax(230px, 0.65fr) minmax(85px, 0.18fr);
+  justify-content: space-between;
+}
+
+.pdf-receive-lookup .remit-calculate-button { width: min(100%, 120px); justify-self: end; }
+.pdf-receive-person { padding-top: 2px; overflow: hidden; }
+.pdf-receive-person .receive-person-fields { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.pdf-receive-person .receive-address-fields { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+.pdf-receive-person .receive-id-fields { width: 62%; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.pdf-receive-person .remit-field input,
+.pdf-receive-person .remit-field select { height: clamp(26px, 2.65vh, 32px); }
+.pdf-inline-heading {
+  margin-top: clamp(7px, 0.65vh, 10px);
+  margin-bottom: clamp(4px, 0.4vh, 6px);
+  color: #2a9b48;
+}
+
+.pdf-receive-scanner,
+.pdf-receive-scanner > .remit-scanner-card { width: 100%; height: 100%; min-height: 0; }
+.pdf-receive-scanner .remit-scanner-heading { margin-bottom: 2px; }
+.pdf-receive-scanner .remit-card-heading { margin-bottom: 3px; }
+.pdf-receive-scanner .ewallet-id-preview-frame { width: clamp(90px, 7vw, 135px); height: clamp(90px, 7vw, 135px); flex: 0 0 auto; }
+
+.remit-actions {
+  width: calc(72.4% - 7px);
+  flex: 0 0 clamp(43px, 4.9vh, 55px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  padding-top: clamp(7px, 0.62vh, 10px);
+}
+
+.remit-actions > div { display: flex; }
+.remit-action-left { justify-content: flex-start; }
+.remit-action-center { justify-content: center; }
+.remit-action-right { justify-content: flex-end; }
+.remit-actions button { min-width: clamp(110px, 9vw, 170px); }
+.remit-actions.is-send-receiver .remit-action-right { justify-content: center; }
+
+/* Compact remittance layout for smaller windows. */
+@media (max-width: 1366px), (max-height: 800px) {
+  .remittance-workspace { left: 22.35%; right: 1.7%; }
+  .remit-step-tabs { flex-basis: 38px; margin-bottom: 5px; }
+  .pdf-remit-layout { grid-template-columns: minmax(0, 2.08fr) minmax(220px, 0.82fr); gap: 8px; }
+  .pdf-main-form { grid-template-rows: repeat(3, max-content); gap: 8px; }
+  .pdf-form-section { padding: 3px 0 6px; }
+  .pdf-finance-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .remit-field textarea { height: 40px; }
+  .pdf-main-form .remit-field input,
+  .pdf-main-form .remit-field select,
+  .pdf-main-form .remit-calculate-button { height: 38px; }
+  .pdf-main-form .remit-money-results > div { min-height: 44px; }
+  .pdf-main-form .remit-field textarea { height: 36px; }
+  .pdf-purpose-section > .pdf-purpose-fields { gap: 6px; }
+  .pdf-sender-form { grid-template-rows: minmax(0, 1.8fr) 142px; gap: 6px; }
+  .pdf-sender-top,
+  .pdf-sender-left { gap: 6px; }
+  .pdf-sender-left { grid-template-rows: minmax(0, 2fr) minmax(0, 0.7fr); }
+  .pdf-sender-form .ewallet-card { padding: 5px 7px; }
+  .pdf-sender-form .remit-choice-row { margin-bottom: 4px; }
+  .pdf-sender-form .remit-field input,
+  .pdf-sender-form .remit-field select { height: 25px; }
+  .pdf-sender-form .remit-choice-group button { height: 23px; }
+  .pdf-sender-address .remit-fields { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .pdf-sender-scanner .ewallet-id-preview-frame { width: 75px; height: 75px; }
+  .pdf-sender-scanner .ewallet-scan-item,
+  .pdf-receive-scanner .ewallet-scan-item {
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+  .pdf-sender-scanner .ewallet-scan-item .ewallet-scan-icon,
+  .pdf-receive-scanner .ewallet-scan-item .ewallet-scan-icon { grid-row: 1 / 3; }
+  .pdf-sender-scanner .ewallet-scan-item > div,
+  .pdf-receive-scanner .ewallet-scan-item > div { grid-column: 2 / 4; }
+  .pdf-sender-scanner .ewallet-scan-item > button,
+  .pdf-receive-scanner .ewallet-scan-item > button { grid-column: 2; }
+  .pdf-sender-scanner .ewallet-passport-upload,
+  .pdf-receive-scanner .ewallet-passport-upload { grid-column: 3; }
+  .pdf-sender-scanner .ewallet-scan-item small,
+  .pdf-receive-scanner .ewallet-scan-item small { display: none; }
+  .pdf-receive-scanner .ewallet-id-preview-frame { width: 95px; height: 95px; }
+  .remit-content.is-receive { overflow-y: auto; }
+  .pdf-receive-layout { min-height: 550px; }
+  .pdf-receive-form { grid-template-rows: 48px 300px minmax(190px, 1fr); gap: 5px; }
+  .pdf-receive-person .remit-choice-row { margin-bottom: 4px; }
+  .pdf-receive-person .remit-field input,
+  .pdf-receive-person .remit-field select { height: 24px; }
+  .remit-actions { flex-basis: 42px; padding-top: 5px; }
+  .remit-actions button { height: 32px; }
+}
+
+/* Readable descriptive text across all native form pages. */
+.session-header-row,
+.remit-titlebar span,
+.ewallet-eyebrow,
+.ewallet-image-dialog-header span {
+  font-size: clamp(10px, 0.64vw, 13px);
+}
+
+.remit-titlebar p,
+.ewallet-titlebar p,
+.ewallet-image-dialog-header p {
+  font-size: clamp(11px, 0.72vw, 14px);
+  line-height: 1.25;
+}
+
+.remit-card-heading p,
+.ewallet-card-heading p,
+.ewallet-ocr-heading p,
+.ewallet-cashin-heading p {
+  font-size: clamp(10px, 0.66vw, 13px);
+  line-height: 1.2;
+}
+
+.remit-field > span,
+.pdf-main-form .remit-field > span,
+.pdf-receiver-fields .remit-field > span,
+.pdf-receive-person .remit-field > span,
+.remit-choice-group > span,
+.pdf-receiver-stack > .remit-choice-group > span,
+.pdf-check-group > span,
+.pdf-main-form .pdf-check-group > span,
+.ewallet-choice-title,
+.ewallet-field > span,
+.ewallet-amount-field > span {
+  font-size: clamp(11px, 0.7vw, 14px);
+  line-height: 1.15;
+}
+
+.remit-field input,
+.remit-field select,
+.remit-field textarea,
+.pdf-main-form .remit-field input,
+.pdf-main-form .remit-field select,
+.pdf-main-form .remit-field textarea,
+.pdf-receiver-fields .remit-field input,
+.pdf-receiver-fields .remit-field select,
+.pdf-receive-person .remit-field input,
+.pdf-receive-person .remit-field select,
+.ewallet-field input,
+.ewallet-field select {
+  font-size: clamp(12px, 0.76vw, 15px);
+}
+
+.remit-choice-group button,
+.pdf-receiver-stack > .remit-choice-group button,
+.pdf-check-group label,
+.ewallet-choice,
+.ewallet-currency button {
+  font-size: clamp(11px, 0.7vw, 14px);
+}
+
+.remit-inline-status,
+.remit-money-results span,
+.remit-review-panel p,
+.receive-summary-card p,
+.remit-summary-card .remit-summary-section,
+.remit-summary-card dt,
+.remit-summary-card dd,
+.pdf-remit-summary .remit-summary-section span,
+.remit-summary-mode {
+  font-size: clamp(11px, 0.68vw, 14px);
+  line-height: 1.25;
+}
+
+.ewallet-scanner-status,
+.ewallet-id-preview-empty strong,
+.ewallet-id-preview-empty small,
+.ewallet-id-preview-actions strong,
+.ewallet-id-preview-actions small,
+.ewallet-scan-item strong,
+.ewallet-scan-item small {
+  font-size: clamp(10px, 0.64vw, 13px);
+  line-height: 1.2;
+}
+
+.remit-calculate-button,
+.remit-actions button,
+.ewallet-id-preview-actions button,
+.ewallet-upload-button,
+.ewallet-scan-item button,
+.ewallet-passport-upload,
+.ewallet-deposit-button {
+  font-size: clamp(11px, 0.7vw, 14px);
+}
+
+.pdf-sender-address {
+  padding-block: clamp(5px, 0.45vh, 7px) !important;
+}
+
+.pdf-sender-address .remit-card-heading {
+  margin-bottom: clamp(3px, 0.32vh, 5px);
+}
+
+.pdf-sender-address .remit-fields {
+  row-gap: clamp(3px, 0.34vh, 5px);
+}
+
+.ewallet-scan-item {
+  gap: clamp(4px, 0.3vw, 6px);
+  padding-inline: clamp(6px, 0.45vw, 9px);
+}
+
+.ewallet-scan-item button,
+.ewallet-passport-upload {
+  min-width: clamp(46px, 2.8vw, 54px);
+  padding-inline: 5px;
+}
+
+.ewallet-scan-icon {
+  width: clamp(28px, 2vw, 36px);
+}
+
+/* Demo account hint on the login page */
+.demo-note {
+  position: absolute;
+  z-index: 1;
+  top: 73.5%;
+  left: 70.2%;
+  width: 22.2%;
+  color: #56605a;
+  font-size: clamp(12px, 0.85vw, 16px);
+  text-align: center;
+}
