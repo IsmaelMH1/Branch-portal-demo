@@ -1,6 +1,6 @@
 # Branch Portal, demo
 
-The screens a money transfer branch works with: send and pay out transfers, load a wallet, read an identity card and print receipts.
+The screens a money transfer branch works with: send and pay out transfers, load a wallet, pay cash from it, read an identity card and print receipts.
 
 **This is a demo.** The company, people, phone numbers, balances and fees are invented. There is no server: everything runs in the browser and nothing is sent or stored.
 
@@ -10,10 +10,13 @@ The screens a money transfer branch works with: send and pay out transfers, load
 
 - Log in with a phone number, a password and a 6-digit code
 - Send a transfer in three steps, with the fee calculated before you confirm
-- Pay out a transfer with its code
-- Add money to a wallet
+- Pay out a transfer with its code. A paid code cannot be used again
+- Load a wallet, or pay cash from it
 - Scan a sample identity card that fills the form
-- Print a receipt with a branch copy and a customer copy
+- Watch the paper slip fill in while you type, then print a branch copy and a customer copy
+- See the cash in the drawer and the list of transactions change after every operation
+
+![Send money](docs/send.png)
 
 ![Receipt](docs/receipt.png)
 
