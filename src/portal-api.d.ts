@@ -6,6 +6,22 @@ type OcrResult = {
   choices: { gender?: 'Male' | 'Female'; maritalStatus?: 'Single' | 'Married' }
 }
 
+/** One operation done at the branch counter. */
+type JournalEntry = {
+  id: string
+  kind: 'send' | 'payout' | 'cash-out' | 'deposit'
+  customer: string
+  other: string
+  amount: number
+  fee: number
+  currency: 'USD' | 'LBP'
+  at: string
+  status: 'completed' | 'waiting' | 'refund' | 'change'
+  code?: string
+  note: string
+}
+type BranchOverview = { journal: JournalEntry[]; drawer: { USD: number; LBP: number } }
+
 /** The services that the interface calls. The demo answers them in demo-api.ts. */
 interface Window {
   portalApi?: {
@@ -15,7 +31,7 @@ interface Window {
       logout: () => Promise<{ authenticated: false }>
     }
     wallet: {
-      scanDocument: (request: { documentType: DocumentKind }) => Promise<{ cancelled: boolean; dataUrl?: string }>
+      scanDocument: (request: { documentType: DocumentKind; holder?: string }) => Promise<{ cancelled: boolean; dataUrl?: string }>
       ocrDocument: (request: {
         imageDataUrl: string
         side: 'front' | 'back'
@@ -57,7 +73,7 @@ interface Window {
         receiverLastName: string
         reference: string
       }>
-      receive: (request: { remittanceId: string; receiver: Record<string, string> }) => Promise<Record<string, unknown> & {
+      receive: (request: { kind: 'payout' | 'cash-out'; remittanceId: string; receiver: Record<string, string> }) => Promise<Record<string, unknown> & {
         success: true
         message: string
         amount: number
@@ -65,6 +81,9 @@ interface Window {
         reference: string
         senderName: string
       }>
+    }
+    branch: {
+      overview: () => Promise<BranchOverview>
     }
     receipt: {
       /** Opens the print window, where the receipt can also be saved as a PDF. */
